@@ -1,0 +1,20 @@
+package com.example.firstproject.service;
+
+import org.junit.jupiter.api.extension.ExtensionContext;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.ArgumentsProvider;
+import com.example.firstproject.entity.User;
+
+
+import java.util.stream.Stream;
+
+public class UserArgumentProvider implements ArgumentsProvider {
+
+    @Override
+    public Stream<? extends Arguments> provideArguments(ExtensionContext extensionContext) throws Exception {
+        return Stream.of(
+                Arguments.of(User.builder().userName("sham").password("sham").build()),
+                Arguments.of(User.builder().userName("suraj").password("").build())
+                );
+    }
+}
